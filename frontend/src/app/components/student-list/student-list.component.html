@@ -1,0 +1,66 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">&#x1F4CA; Lista de Estudiantes</h2>
+    <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+      <div class="search-box">
+        <span class="search-icon">&#x1F50D;</span>
+        <input type="text" placeholder="Buscar estudiantes..." [(ngModel)]="searchTerm" (input)="applyFilter()">
+      </div>
+      <a routerLink="/estudiantes/nuevo" class="btn btn-success btn-sm">&#x2795; Nuevo</a>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <div *ngIf="!loading && filteredStudents.length === 0" class="empty-state">
+    <div class="icon">&#x1F4ED;</div>
+    <p>{{ searchTerm ? 'No se encontraron estudiantes con ese criterio' : 'No hay estudiantes registrados aún' }}</p>
+    <a routerLink="/estudiantes/nuevo" class="btn btn-success" style="margin-top: 1rem;">&#x2795; Registrar Estudiante</a>
+  </div>
+
+  <div *ngIf="!loading && filteredStudents.length > 0" class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Edad</th>
+          <th>Carrera</th>
+          <th>Correo</th>
+          <th style="text-align: center;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents">
+          <td><strong>{{ student.nombre }}</strong></td>
+          <td>{{ student.apellido }}</td>
+          <td><span class="badge">{{ student.edad }} años</span></td>
+          <td>{{ student.carrera }}</td>
+          <td>{{ student.correo }}</td>
+          <td>
+            <div class="actions" style="justify-content: center;">
+              <a [routerLink]="['/estudiantes/editar', student.id]" class="btn btn-warning btn-sm">&#x270F;&#xFE0F; Editar</a>
+              <button (click)="confirmDelete(student)" class="btn btn-danger btn-sm">&#x1F5D1;&#xFE0F; Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="confirm-overlay" *ngIf="deleteTarget" (click)="cancelDelete()">
+  <div class="confirm-dialog" (click)="$event.stopPropagation()">
+    <div class="icon">&#x26A0;&#xFE0F;</div>
+    <h3>Eliminar Estudiante</h3>
+    <p>¿Estás seguro de eliminar a <strong>{{ deleteTarget.nombre }} {{ deleteTarget.apellido }}</strong>? Esta acción no se puede deshacer.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" (click)="cancelDelete()">Cancelar</button>
+      <button class="btn btn-danger" (click)="executeDelete()">&#x1F5D1;&#xFE0F; Eliminar</button>
+    </div>
+  </div>
+</div>

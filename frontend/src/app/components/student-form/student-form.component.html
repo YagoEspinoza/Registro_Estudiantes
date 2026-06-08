@@ -1,0 +1,75 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">{{ isEdit ? '&#x270F;&#xFE0F; Editar Estudiante' : '&#x2795; Registrar Nuevo Estudiante' }}</h2>
+  </div>
+
+  <div *ngIf="error" class="alert alert-error">&#x274C; {{ error }}</div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" class="form-control" formControlName="nombre"
+          placeholder="Ej: Juan"
+          [class.is-invalid]="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+        <div class="invalid-feedback" *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+          &#x26A0;&#xFE0F; {{ getFieldError('nombre') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="apellido">Apellido</label>
+        <input id="apellido" type="text" class="form-control" formControlName="apellido"
+          placeholder="Ej: Pérez"
+          [class.is-invalid]="form.get('apellido')?.invalid && form.get('apellido')?.touched">
+        <div class="invalid-feedback" *ngIf="form.get('apellido')?.invalid && form.get('apellido')?.touched">
+          &#x26A0;&#xFE0F; {{ getFieldError('apellido') }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="edad">Edad</label>
+        <input id="edad" type="number" class="form-control" formControlName="edad"
+          placeholder="Ej: 22"
+          [class.is-invalid]="form.get('edad')?.invalid && form.get('edad')?.touched">
+        <div class="invalid-feedback" *ngIf="form.get('edad')?.invalid && form.get('edad')?.touched">
+          &#x26A0;&#xFE0F; {{ getFieldError('edad') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="carrera">Carrera</label>
+        <input id="carrera" type="text" class="form-control" formControlName="carrera"
+          placeholder="Ej: Ingeniería de Sistemas"
+          [class.is-invalid]="form.get('carrera')?.invalid && form.get('carrera')?.touched">
+        <div class="invalid-feedback" *ngIf="form.get('carrera')?.invalid && form.get('carrera')?.touched">
+          &#x26A0;&#xFE0F; {{ getFieldError('carrera') }}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="correo">Correo Electrónico</label>
+      <input id="correo" type="email" class="form-control" formControlName="correo"
+        placeholder="Ej: juan.perez@email.com"
+        [class.is-invalid]="form.get('correo')?.invalid && form.get('correo')?.touched">
+      <div class="invalid-feedback" *ngIf="form.get('correo')?.invalid && form.get('correo')?.touched">
+        &#x26A0;&#xFE0F; {{ getFieldError('correo') }}
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 2px solid var(--gray-100);">
+      <button type="submit" class="btn btn-primary" [disabled]="submitting">
+        <span *ngIf="submitting" class="spinner" style="width:18px;height:18px;border-width:2px;"></span>
+        {{ submitting ? 'Guardando...' : (isEdit ? 'Actualizar Estudiante' : 'Guardar Estudiante') }}
+      </button>
+      <a routerLink="/estudiantes" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
